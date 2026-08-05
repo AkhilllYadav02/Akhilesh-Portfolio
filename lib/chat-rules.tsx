@@ -172,5 +172,6 @@ export const suggestedPrompts = [
   "Show my tech stack",
   "What projects have you built?",
   "Tell me your journey",
+  "Show my experience",
   "Contact me",
 ];
