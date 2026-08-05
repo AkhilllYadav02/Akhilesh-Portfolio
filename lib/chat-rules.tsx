@@ -159,6 +159,21 @@ export function processChatInput(input: string): Omit<ChatResponse, "id"> {
     };
   }
 
+  if (
+    normalizedInput.includes("why should i hire you") ||
+    normalizedInput.includes("why hire you") ||
+    normalizedInput.includes("hire you") ||
+    normalizedInput.includes("what makes you stand out")
+  ) {
+    pushLog("Intent matched: WHY_HIRE_ME", "success");
+    pushLog("Mounting component: <About />", "info");
+    return {
+      role: "bot",
+      content: "You should hire me because I bring a strong blend of traditional full-stack development (React, Node, PostgreSQL) and cutting-edge GenAI expertise (LLMs, RAG, Vector DBs). I don't just write code; I build scalable, intelligent solutions that solve real business problems, as demonstrated by my work on platforms like Eduwala. Plus, I'm constantly learning and solving complex problems—I've tackled 74+ algorithmic challenges and built over 8 AI/ML projects.",
+      component: <About />,
+    };
+  }
+
   // Fallback response for unhandled inputs
   pushLog("No specific intent matched. Using fallback response.", "warning");
   return {
