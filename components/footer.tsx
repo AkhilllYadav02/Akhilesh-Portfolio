@@ -62,7 +62,7 @@ export function Footer() {
             </div>
             <div className="flex gap-3">
               <a
-                href="https://www.linkedin.com/in/akhilesh-kumar-yadav-61501b1b2/"
+                href="https://www.linkedin.com/in/akhilesh-yadav-61501b1b2/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
@@ -70,7 +70,7 @@ export function Footer() {
                 <Linkedin className="h-5 w-5" />
               </a>
               <a
-                href="https://github.com/AkhilllYadav"
+                href="https://github.com/AkhilllYadav02"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"

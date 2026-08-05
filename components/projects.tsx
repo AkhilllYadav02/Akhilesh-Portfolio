@@ -8,13 +8,28 @@ import { Github, ExternalLink, Filter } from "lucide-react"
 export function Projects() {
   const projects = [
     {
+      title: "Eduwala",
+      description:
+        "A full-stack AI-powered EdTech platform for students and educational institutions, featuring AI mock tests, chatbots, and dashboards.",
+      technologies: ["Next.js", "NestJS", "PostgreSQL", "LLM", "Langchain"],
+      image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1000&auto=format&fit=crop", // placeholder education image
+      githubUrl: "#",
+      liveUrl: "https://eduwala.in",
+      category: "SaaS",
+      highlights: [
+        "Built AI-based mock test generation and evaluation",
+        "Integrated AI chatbot using LLMs for student support",
+        "Implemented role-based access control and credit usage"
+      ],
+    },
+    {
       title: "Advanced Sentiment Analysis of Product Reviews",
       description:
         "A comparative evaluation of Machine Learning and Deep Learning models for sentiment analysis using Amazon Fine Food Reviews dataset.",
       technologies: ["Python", "BERT", "LSTM", "TF-IDF", "NLP", "Machine Learning"],
       image: "https://cdn.shulex-tech.com/blog-media/uploads/2022/12/sentiment-analysis.png",
-      githubUrl: "https://github.com/AkhilllYadav/Sentiment-Analysis-on-Product-Reviews",
-      liveUrl: "https://github.com/AkhilllYadav/Sentiment-Analysis-on-Product-Reviews",
+      githubUrl: "https://github.com/AkhilllYadav02/Sentiment-Analysis-on-Product-Reviews",
+      liveUrl: "https://github.com/AkhilllYadav02/Sentiment-Analysis-on-Product-Reviews",
       category: "AI/ML/LLM",
       highlights: [
         "BERT model significantly outperformed traditional approaches",
@@ -28,8 +43,8 @@ export function Projects() {
         "A comprehensive analytics dashboard built with Streamlit for visualizing and analyzing business metrics across sales, marketing, and customer reviews.",
       technologies: ["Python", "Streamlit", "Pandas", "Matplotlib", "Data Visualization"],
       image: "https://media.licdn.com/dms/image/v2/D562DAQF1VoCru2jz_A/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1738779034658?e=1752663600&v=beta&t=-FNu_bE2lrxhFLZO-Oy4Vw2JdtXgS031Uhfngtmop0o",
-      githubUrl: "https://github.com/AkhilllYadav/Business-Analytics",
-      liveUrl: "https://github.com/AkhilllYadav/Business-Analytics",
+      githubUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
+      liveUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
       category: "SaaS",
       highlights: [
         "Interactive visualizations for business metrics",
@@ -43,8 +58,8 @@ export function Projects() {
         "Exploratory data analysis on Netflix's movie dataset to uncover trends and insights about popular genres, duration patterns, and ratings.",
       technologies: ["Python", "Pandas", "Matplotlib", "Seaborn"],
       image: "https://media.licdn.com/dms/image/v2/D562DAQFKznjT4QaRfw/profile-treasury-image-shrink_1920_1920/profile-treasury-image-shrink_1920_1920/0/1737094149093?e=1752663600&v=beta&t=Hz4nk2W7EVa9A-M09TThyFfupQ9FVBMwhOsXbpkfcbY",
-      githubUrl: "https://github.com/AkhilllYadav/Movie_Data_Analysis_Netflix",
-      liveUrl: "https://github.com/AkhilllYadav/Movie_Data_Analysis_Netflix",
+      githubUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
+      liveUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
       category: "AI/ML/LLM",
       highlights: [
         "Comprehensive EDA on Netflix dataset",
@@ -85,15 +100,15 @@ export function Projects() {
   }
 
   return (
-    <section id="projects" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="heading-secondary text-gray-900 mb-6">My Projects</h2>
-          <p className="text-body-large text-gray-600 max-w-3xl mx-auto mb-8">
-            Explore my diverse portfolio of projects spanning AI/ML, web development, SaaS solutions, and mobile
-            applications.
-          </p>
-        </div>
+    <div className="w-full">
+      <div className="mb-6">
+        <h3 className="text-xl font-bold flex items-center gap-2">
+          <Github className="h-5 w-5" /> Featured Projects
+        </h3>
+        <p className="text-sm text-muted-foreground mt-1">
+          Recent work in AI, Data Science, and Full-Stack Development.
+        </p>
+      </div>
 
         {/* Filter Buttons */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
@@ -128,18 +143,17 @@ export function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-4">
           {filteredProjects.map((project, index) => (
             <Card
               key={index}
               className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
             >
-              {/* Project Image */}
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-40 overflow-hidden">
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={`${project.title} screenshot`}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
 
                 {/* Category Badge */}
@@ -167,47 +181,42 @@ export function Projects() {
                 </div>
               </div>
 
-              <CardHeader className="flex-grow">
-                <CardTitle className="heading-tertiary text-gray-900 mb-3">{project.title}</CardTitle>
-                <p className="text-body text-gray-600 leading-relaxed">{project.description}</p>
+              <CardHeader className="flex-grow p-4 pb-2">
+                <CardTitle className="text-base font-bold leading-tight mb-2">{project.title}</CardTitle>
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{project.description}</p>
               </CardHeader>
 
-              <CardContent className="pt-0">
+              <CardContent className="p-4 pt-0">
                 <div className="mb-4">
-                  <h4 className="lora-semibold text-gray-900 mb-3">Key Highlights:</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">
-                    {project.highlights.map((highlight, highlightIndex) => (
-                      <li key={highlightIndex}>{highlight}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mb-6">
-                  <h4 className="lora-semibold text-gray-900 mb-3">Technologies:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIndex) => (
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs lora-medium"
+                        className="px-2 py-0.5 bg-primary/10 text-primary rounded-md text-[10px] font-mono font-semibold"
                       >
                         {tech}
                       </span>
                     ))}
+                    {project.technologies.length > 4 && (
+                      <span className="px-2 py-0.5 bg-muted text-muted-foreground rounded-md text-[10px] font-mono">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex gap-3 mt-auto">
-                  <Button size="sm" variant="outline" className="flex-1 bg-transparent" asChild>
+                <div className="flex gap-2 mt-auto">
+                  <Button size="sm" variant="outline" className="flex-1 h-8 text-xs" asChild>
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4 mr-2" />
-                      GitHub
+                      <Github className="h-3 w-3 mr-1.5" />
+                      Code
                     </a>
                   </Button>
-                  <Button size="sm" className="flex-1" asChild>
+                  <Button size="sm" className="flex-1 h-8 text-xs" asChild>
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-4 w-4 mr-2" />
-                      Live Demo
+                      <ExternalLink className="h-3 w-3 mr-1.5" />
+                      Demo
                     </a>
                   </Button>
                 </div>
@@ -226,7 +235,6 @@ export function Projects() {
             <p className="text-gray-500">Try selecting a different category filter.</p>
           </div>
         )}
-      </div>
-    </section>
+    </div>
   )
 }

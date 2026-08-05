@@ -33,66 +33,56 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="heading-secondary text-gray-900 mb-6">Contact Me</h2>
-          <p className="text-body-large text-gray-600 max-w-3xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            Reach out to me through the contact form or use the details below to get in touch.
-          </p>
-        </div>
+    <div className="w-full">
+      <div className="mb-4">
+        <h3 className="text-lg font-bold flex items-center gap-2">
+          <Phone className="h-4 w-4" /> Get in Touch
+        </h3>
+        <p className="text-xs text-muted-foreground mt-1">
+          I'm always open to discussing new projects or opportunities.
+        </p>
+      </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-4">
           {/* Contact Information */}
-          <div className="space-y-8">
-            <Card>
-              <CardHeader>
-                <CardTitle className="heading-tertiary text-gray-900">Get In Touch</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <Mail className="h-6 w-6 text-blue-600" />
+          <div className="space-y-4">
+            <Card className="shadow-none border-border/50">
+              <CardContent className="space-y-4 p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-primary/10 rounded-md">
+                    <Mail className="h-4 w-4 text-primary" />
+                  </div>
                   <div>
-                    <div className="red-rose-semibold text-gray-900">Email</div>
-                    <div className="text-gray-600">akhilyadawa@gmail.com</div>
+                    <div className="text-xs font-semibold">Email</div>
+                    <div className="text-xs text-muted-foreground hover:text-primary cursor-pointer transition-colors">akhilyadawa@gmail.com</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <Phone className="h-6 w-6 text-blue-600" />
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-primary/10 rounded-md">
+                    <Phone className="h-4 w-4 text-primary" />
+                  </div>
                   <div>
-                    <div className="red-rose-semibold text-gray-900">Phone</div>
-                    <div className="text-gray-600">+91 8948890610</div>
+                    <div className="text-xs font-semibold">Phone</div>
+                    <div className="text-xs text-muted-foreground">+91 8948890610</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <MapPin className="h-6 w-6 text-blue-600" />
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-primary/10 rounded-md">
+                    <MapPin className="h-4 w-4 text-primary" />
+                  </div>
                   <div>
-                    <div className="red-rose-semibold text-gray-900">Location</div>
-                    <div className="text-gray-600">110017, Panchsheel Vihar, New Delhi, India</div>
+                    <div className="text-xs font-semibold">Location</div>
+                    <div className="text-xs text-muted-foreground">New Delhi, India</div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-lg red-rose-semibold text-gray-900 mb-4">About Me</h3>
-                <p className="text-gray-700">
-                  I'm Akhilesh Kumar Yadav, a passionate developer with a love for creating beautiful and functional
-                  applications. Explore my work and feel free to get in touch!
-                </p>
               </CardContent>
             </Card>
           </div>
 
           {/* Contact Form */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="heading-tertiary text-gray-900">Send Message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+          <Card className="shadow-none border-border/50">
+            <CardContent className="p-4">
+              <form onSubmit={handleSubmit} className="space-y-3">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                     Your Name
@@ -149,15 +139,14 @@ export function Contact() {
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full">
-                  <Send className="h-4 w-4 mr-2" />
+                <Button type="submit" className="w-full text-xs h-8">
+                  <Send className="h-3 w-3 mr-2" />
                   Send Message
                 </Button>
               </form>
             </CardContent>
           </Card>
         </div>
-      </div>
-    </section>
+    </div>
   )
 }

@@ -56,67 +56,56 @@ export function Certificates() {
   ]
 
   return (
-    <section id="certificates" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="heading-secondary text-gray-900 mb-6">Certificates & Achievements</h2>
-        </div>
+    <div className="w-full">
+      <div className="mb-6">
+        <h3 className="text-xl font-bold flex items-center gap-2">
+          <Award className="h-5 w-5" /> Certifications
+        </h3>
+      </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 gap-4">
           {certificates.map((cert, index) => (
             <Card
               key={index}
-              className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              className="h-full flex flex-col overflow-hidden hover:shadow-md transition-shadow border-border/50 shadow-none"
             >
-              {/* Certificate Image */}
-              <div className="relative h-56 overflow-hidden bg-gradient-to-br from-yellow-50 to-orange-50">
+              <div className="relative h-32 overflow-hidden bg-muted/20">
                 <img
                   src={cert.image || "/placeholder.svg"}
                   alt={`${cert.title} certificate`}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
-                <div className="absolute top-4 right-4">
-                  <div className="bg-yellow-500 text-white p-2 rounded-full shadow-lg">
-                    <Award className="h-5 w-5" />
-                  </div>
-                </div>
               </div>
 
-              <CardHeader className="flex-grow">
-                <CardTitle className="heading-tertiary text-gray-900 mb-3">{cert.title}</CardTitle>
-                <p className="text-blue-600 lora-semibold text-sm mb-2">{cert.issuer}</p>
-                <p className="text-gray-500 text-sm mb-3 lora-medium">{cert.year}</p>
-                <p className="text-body text-gray-700 leading-relaxed">{cert.description}</p>
+              <CardHeader className="flex-grow p-4 pb-2">
+                <CardTitle className="text-base font-bold leading-tight mb-1">{cert.title}</CardTitle>
+                <p className="text-xs text-primary font-medium">{cert.issuer} • {cert.year}</p>
               </CardHeader>
 
-              <CardContent className="pt-0">
-                {/* Skills */}
-                <div className="mb-6">
-                  <h4 className="lora-semibold text-gray-900 mb-3">Skills Covered:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {cert.skills.map((skill, skillIndex) => (
+              <CardContent className="p-4 pt-0">
+                <div className="mb-4 mt-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {cert.skills.slice(0, 3).map((skill, skillIndex) => (
                       <span
                         key={skillIndex}
-                        className="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs lora-medium"
+                        className="px-2 py-0.5 bg-secondary text-secondary-foreground rounded text-[10px] font-medium"
                       >
                         {skill}
                       </span>
                     ))}
+                    {cert.skills.length > 3 && (
+                      <span className="px-2 py-0.5 bg-muted text-muted-foreground rounded text-[10px] font-medium">
+                        +{cert.skills.length - 3}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex gap-3">
-                  <Button size="sm" variant="outline" className="flex-1 bg-transparent" asChild>
+                <div className="flex gap-2 mt-auto">
+                  <Button size="sm" variant="outline" className="flex-1 h-8 text-xs" asChild>
                     <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-4 w-4 mr-2" />
+                      <ExternalLink className="h-3 w-3 mr-1.5" />
                       Verify
-                    </a>
-                  </Button>
-                  <Button size="sm" className="flex-1" asChild>
-                    <a href={cert.image} download={`${cert.title}.png`}>
-                      <Download className="h-4 w-4 mr-2" />
-                      Download
                     </a>
                   </Button>
                 </div>
@@ -124,7 +113,6 @@ export function Certificates() {
             </Card>
           ))}
         </div>
-      </div>
-    </section>
+    </div>
   )
 }
