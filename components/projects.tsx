@@ -42,7 +42,7 @@ export function Projects() {
       description:
         "A comprehensive analytics dashboard built with Streamlit for visualizing and analyzing business metrics across sales, marketing, and customer reviews.",
       technologies: ["Python", "Streamlit", "Pandas", "Matplotlib", "Data Visualization"],
-      image: "https://media.licdn.com/dms/image/v2/D562DAQF1VoCru2jz_A/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1738779034658?e=1752663600&v=beta&t=-FNu_bE2lrxhFLZO-Oy4Vw2JdtXgS031Uhfngtmop0o",
+      image: "/images/business-dashboard.png",
       githubUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
       liveUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
       category: "SaaS",
@@ -57,7 +57,7 @@ export function Projects() {
       description:
         "Exploratory data analysis on Netflix's movie dataset to uncover trends and insights about popular genres, duration patterns, and ratings.",
       technologies: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-      image: "https://media.licdn.com/dms/image/v2/D562DAQFKznjT4QaRfw/profile-treasury-image-shrink_1920_1920/profile-treasury-image-shrink_1920_1920/0/1737094149093?e=1752663600&v=beta&t=Hz4nk2W7EVa9A-M09TThyFfupQ9FVBMwhOsXbpkfcbY",
+      image: "/images/netflix-analysis.png",
       githubUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
       liveUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
       category: "AI/ML/LLM",
