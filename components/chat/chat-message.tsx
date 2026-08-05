@@ -26,20 +26,21 @@ function TypewriterText({ text, isBot }: { text: string; isBot: boolean }) {
   useEffect(() => {
     if (!isBot) return;
     
+    const words = text.split(" ");
     let i = 0;
     const interval = setInterval(() => {
-      setDisplayed(text.substring(0, i));
+      i++;
+      setDisplayed(words.slice(0, i).join(" "));
       
-      if (i % 2 === 0 && i < text.length) {
+      if (i <= words.length) {
         audio.playTypingSound();
       }
       
-      i++;
-      if (i > text.length) {
+      if (i >= words.length) {
         clearInterval(interval);
         audio.playReceiveSound();
       }
-    }, 15); // Speed of typing
+    }, 60); // Speed of typing words
     
     return () => clearInterval(interval);
   }, [text, isBot]);
