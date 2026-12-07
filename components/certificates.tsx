@@ -40,8 +40,8 @@ export function Certificates() {
             <div className="sm:col-span-3 font-mono text-xs text-muted-foreground">
               {cert.year}
             </div>
-            <div className="sm:col-span-9 flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-sm text-foreground">
+            <div className="sm:col-span-9 flex flex-wrap items-baseline justify-between gap-2 min-w-0">
+              <div className="text-sm text-foreground min-w-0 flex-1">
                 {cert.title}{" "}
                 <span className="text-muted-foreground">· {cert.issuer}</span>
               </div>

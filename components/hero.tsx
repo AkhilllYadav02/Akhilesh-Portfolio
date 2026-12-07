@@ -1,13 +1,14 @@
 import Link from "next/link"
 import { ArrowUpRight, ArrowDownToLine } from "lucide-react"
+import { AskAiStrip } from "@/components/ask-ai-strip"
 
 export function Hero() {
   return (
-    <section id="home" className="pt-16 pb-16 sm:pt-24 sm:pb-20">
+    <section id="home" className="pt-10 pb-12 sm:pt-20 sm:pb-18">
       <div className="editorial-container">
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex items-center gap-3.5 sm:gap-4 mb-6 sm:mb-8">
           <img
-            src="/images/akhilesh-photo.png"
+            src="/images/akhilesh-linkedin.jpg"
             alt="Akhilesh Kumar Yadav"
             className="h-14 w-14 rounded-full object-cover object-top border border-border shrink-0"
           />
@@ -66,11 +67,13 @@ export function Hero() {
           </a>
           <a
             href="mailto:akhilyadawa@gmail.com"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors break-all sm:break-normal"
           >
             akhilyadawa@gmail.com
           </a>
         </div>
+
+        <AskAiStrip />
       </div>
     </section>
   )

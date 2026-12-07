@@ -73,7 +73,7 @@ export function ChatLayout() {
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-full overflow-hidden ring-2 ring-primary/20 shrink-0">
               <img
-                src="/images/akhilesh-photo.png"
+                src="/images/akhilesh-linkedin.jpg"
                 alt="Akhilesh"
                 className="h-full w-full object-cover"
               />
@@ -113,7 +113,7 @@ export function ChatLayout() {
             <div className="flex flex-col items-center justify-center min-h-[52vh] text-center py-6">
               <div className="h-20 w-20 rounded-2xl overflow-hidden mb-5 ring-2 ring-primary/20 shadow-lg">
                 <img
-                  src="/images/akhilesh-photo.png"
+                  src="/images/akhilesh-linkedin.jpg"
                   alt="Akhilesh"
                   className="h-full w-full object-cover"
                 />
@@ -159,7 +159,7 @@ export function ChatLayout() {
             <div className="flex items-center gap-3.5 py-2">
               <div className="h-8 w-8 rounded-full overflow-hidden ring-2 ring-primary/20 shrink-0">
                 <img
-                  src="/images/akhilesh-photo.png"
+                  src="/images/akhilesh-linkedin.jpg"
                   alt="Akhilesh"
                   className="h-full w-full object-cover"
                 />

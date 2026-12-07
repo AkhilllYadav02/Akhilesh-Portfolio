@@ -1,0 +1,30 @@
+# Akhilesh Kumar Yadav — Full Stack AI Developer
+
+> Personal engineering portfolio and resume of Akhilesh Kumar Yadav (Lucknow, India).
+
+## Profile
+- Role: Full Stack AI Developer
+- Location: Lucknow, India
+- Email: akhilyadawa@gmail.com
+- Resume: https://akhilesh-portfolio-rouge.vercel.app/resume
+- GitHub: https://github.com/AkhilllYadav02
+- LinkedIn: https://www.linkedin.com/in/akhilesh-yadav-61501b1b2/
+- LeetCode: https://leetcode.com/u/akhilyadawa/
+
+## Experience
+- Full Stack Developer — Vatsin Certification Pvt. Ltd. (Nov 2025 – Present): Full-stack CRM platform, role-based dashboards, authentication, RBAC document management & sharing, RESTful APIs, deployment and optimization.
+- Full Stack Developer — Redcube Digital Media Pvt. Ltd. (Jan 2025 – Aug 2025): Influencer Management System built with Next.js, NestJS, and PostgreSQL; JWT auth, multi-role RBAC, SQL optimization.
+- App Developer Intern — Wemonde (Jul 2023 – Sep 2023): Android applications using Java, XML, Firebase Auth, and Realtime Database.
+
+## Selected Projects
+- RelioFlow (Live): https://relioflow.sbs — AI-powered website builder and SMB operations product.
+- EduWala (Live): https://eduwala.in — Education marketplace and admissions platform using Next.js, NestJS, PostgreSQL, Prisma, and a FastAPI + LangGraph RAG microservice.
+- UK Financial RAG (Completed): https://github.com/AkhilllYadav02/UK_Financial_RAG — Retrieval-Augmented Generation pipeline for UK financial documents.
+- AI-Powered Customer Complaint Management System (In Progress): https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System
+- Advanced Sentiment Analysis of Product Reviews (Completed): https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main
+- DataVerbit (In Development): API-first data-labeling infrastructure architecture.
+
+## Education & Certifications
+- AI/ML for Industries — IIT Delhi (CEP, 2024–2025)
+- B.Tech in Computer Science & Engineering — Dr. APJ Abdul Kalam Technical University (2020–2024)
+- IBM AI Developer Professional Certificate — Coursera (2024)

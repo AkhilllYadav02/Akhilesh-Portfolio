@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Check, Copy, FileText, Printer } from "lucide-react"
 import { downloadResumeDocx } from "@/lib/resume-docx"
+import { AskAiStrip } from "@/components/ask-ai-strip"
 
 export default function ResumePage() {
   const [copied, setCopied] = useState(false)
@@ -65,20 +66,29 @@ export default function ResumePage() {
     {
       name: "RelioFlow",
       status: "Live",
-      stack: "Next.js · TypeScript · Node.js · PostgreSQL",
+      stack: "Next.js · TypeScript · Node.js · PostgreSQL · AI Chatbot",
       url: "https://relioflow.sbs",
       urlLabel: "relioflow.sbs",
       summary:
-        "AI-powered website builder and SMB operations platform unifying site generation and business automation.",
+        "AI CRM, website builder, and chatbot for Indian businesses—AI site generation, enquiry capture, and lead follow-up CRM.",
     },
     {
       name: "EduWala",
       status: "Live",
-      stack: "Next.js · NestJS · PostgreSQL · Prisma · LangGraph",
+      stack: "Next.js · NestJS · PostgreSQL · Prisma · FastAPI · LangGraph",
       url: "https://eduwala.in",
       urlLabel: "eduwala.in",
       summary:
-        "Full-stack EdTech and admissions platform featuring AI mock tests, RAG counselling, and role-based dashboards.",
+        "Career clarity & admissions platform for MS, MBA & Tech roles featuring Next.js portals, RBAC CRM, and LangGraph RAG guidance.",
+    },
+    {
+      name: "AI-Powered Customer Complaint Management System",
+      status: "In Progress",
+      stack: "React 19 · TypeScript · Redux · FastAPI · PostgreSQL · LangGraph · Groq",
+      url: "https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System",
+      urlLabel: "GitHub Repository",
+      summary:
+        "Full-stack complaint intake, PDF/DOCX parsing (PyMuPDF), LangGraph + Groq triage, and WebSocket tracking.",
     },
     {
       name: "UK Financial RAG",
@@ -90,27 +100,18 @@ export default function ResumePage() {
         "Retrieval-Augmented Generation pipeline for semantic search and grounded Q&A over UK financial documents.",
     },
     {
-      name: "AI-Powered Customer Complaint Management System",
-      status: "In Progress",
-      stack: "Python · LLMs · REST APIs · Database Design",
-      url: "https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System",
-      urlLabel: "GitHub Repository",
-      summary:
-        "Complaint intake, automated classification, priority routing, and SLA resolution tracking workflow.",
-    },
-    {
       name: "Advanced Sentiment Analysis of Product Reviews",
       status: "Completed",
-      stack: "Python · BERT · LSTM · TensorFlow · Scikit-learn",
+      stack: "Python · PyTorch · BERT · LSTM · SVM · XGBoost · Scikit-learn",
       url: "https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main",
       urlLabel: "GitHub Repository",
       summary:
-        "Comparative evaluation of BERT, LSTM, SVM, and XGBoost on the Amazon Fine Food Reviews dataset.",
+        "Benchmark of ML & deep learning models on Amazon Fine Food Reviews; BERT and SVM achieved ~93% accuracy.",
     },
     {
       name: "DataVerbit",
       status: "In Development",
-      stack: "Python · REST APIs · PostgreSQL · Task Queues",
+      stack: "Python · REST APIs · PostgreSQL · Task Queues · JSONL / COCO",
       summary:
         "API-first data-labeling infrastructure architecture for dataset ingestion, consensus validation, and exports.",
     },
@@ -129,11 +130,11 @@ export default function ResumePage() {
             Back to portfolio
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors py-1.5"
             >
               {copied ? (
                 <>
@@ -151,7 +152,7 @@ export default function ResumePage() {
             <button
               type="button"
               onClick={downloadResumeDocx}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-card text-foreground text-xs font-medium hover:bg-muted transition-colors"
+              className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md border border-border bg-card text-foreground text-xs font-medium hover:bg-muted transition-colors"
             >
               <FileText className="h-3.5 w-3.5" />
               Download DOCX
@@ -160,7 +161,7 @@ export default function ResumePage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors"
+              className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-md bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors"
             >
               <Printer className="h-3.5 w-3.5" />
               Save / Print PDF
@@ -169,7 +170,7 @@ export default function ResumePage() {
         </div>
 
         {/* Print-Optimized Resume Sheet */}
-        <main className="resume-sheet bg-card border border-border rounded-lg p-7 sm:p-10 space-y-5 print:space-y-2.5">
+        <main className="resume-sheet bg-card border border-border rounded-lg p-5 sm:p-10 space-y-5 print:space-y-2.5">
           {/* Header */}
           <header className="border-b border-border pb-4 print:pb-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
@@ -185,7 +186,7 @@ export default function ResumePage() {
               Full Stack AI Developer
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs print:text-[9.5px] font-mono text-muted-foreground mt-2 print:mt-1">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs print:text-[9.5px] font-mono text-muted-foreground mt-2 print:mt-1 break-words">
               <a
                 href="mailto:akhilyadawa@gmail.com"
                 className="underline decoration-border hover:text-foreground"
@@ -394,6 +395,11 @@ export default function ResumePage() {
             </div>
           </section>
         </main>
+
+        <AskAiStrip
+          title="Connect my resume to AI"
+          className="no-print mt-6 pt-5 border-t border-border"
+        />
       </div>
     </div>
   )

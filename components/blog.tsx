@@ -19,9 +19,9 @@ export function Blog() {
   ]
 
   return (
-    <section id="writing" className="py-16 border-t border-border">
+    <section id="writing" className="py-12 sm:py-16 border-t border-border">
       <div className="editorial-container">
-        <div className="flex items-baseline justify-between gap-4 mb-8">
+        <div className="flex items-baseline justify-between gap-4 mb-6 sm:mb-8">
           <h2 className="text-lg font-semibold tracking-tight text-foreground">
             Writing
           </h2>
@@ -50,10 +50,10 @@ export function Blog() {
                   href={post.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm sm:text-base font-medium text-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+                  className="text-sm sm:text-base font-medium text-foreground hover:text-primary transition-colors inline-flex items-start gap-1"
                 >
-                  {post.title}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                  <span>{post.title}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 mt-1 text-muted-foreground shrink-0" />
                 </a>
                 <p className="text-sm text-muted-foreground">{post.summary}</p>
               </div>

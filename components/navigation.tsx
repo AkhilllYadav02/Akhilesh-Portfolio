@@ -22,24 +22,24 @@ export function Navigation() {
         <div className="flex justify-between items-center h-14">
           <a
             href="#home"
-            className="text-sm font-medium tracking-tight text-foreground hover:text-primary transition-colors"
+            className="text-sm font-medium tracking-tight text-foreground hover:text-primary transition-colors py-2"
           >
             Akhilesh Yadav
           </a>
 
-          <nav className="hidden sm:flex items-center gap-6" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6" aria-label="Primary">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+                className="text-[13px] text-muted-foreground hover:text-foreground transition-colors py-1"
               >
                 {item.label}
               </a>
             ))}
             <Link
               href="/resume"
-              className="text-[13px] font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-primary transition-colors"
+              className="text-[13px] font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-primary transition-colors py-1"
             >
               Resume
             </Link>
@@ -48,21 +48,25 @@ export function Navigation() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-            className="sm:hidden p-1.5 text-muted-foreground hover:text-foreground"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
+            className="md:hidden h-10 w-10 -mr-2 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-md"
           >
-            {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
         {isOpen && (
-          <nav className="sm:hidden pb-4 pt-2 border-t border-border space-y-2">
+          <nav
+            className="md:hidden pb-4 pt-2 border-t border-border flex flex-col"
+            aria-label="Mobile"
+          >
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="block py-1 text-sm text-muted-foreground hover:text-foreground"
+                className="py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.label}
               </a>
@@ -70,7 +74,7 @@ export function Navigation() {
             <Link
               href="/resume"
               onClick={() => setIsOpen(false)}
-              className="block py-1 text-sm font-medium text-foreground"
+              className="py-2.5 text-sm font-medium text-foreground"
             >
               Resume
             </Link>

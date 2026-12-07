@@ -10,9 +10,9 @@ export function Skills() {
   ]
 
   return (
-    <section id="capabilities" className="py-16 border-t border-border">
+    <section id="capabilities" className="py-12 sm:py-16 border-t border-border">
       <div className="editorial-container">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground mb-8">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground mb-6 sm:mb-8">
           Technical stack
         </h2>
 

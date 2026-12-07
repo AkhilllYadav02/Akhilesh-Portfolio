@@ -252,7 +252,7 @@ export function buildResumeDocxBytes(): Uint8Array {
     ),
     p(
       rRun(
-        "AI-powered website builder and SMB operations platform unifying site generation, customer workflows, and business automation. [Next.js · TypeScript · Node.js · PostgreSQL]",
+        "AI CRM, website builder, and customer chatbot platform for Indian businesses—unifying AI site generation, enquiry capture, and lead follow-ups. [Next.js · TypeScript · Node.js · PostgreSQL]",
         { size: 19, color: "404040" }
       ),
       { spaceAfter: 60, indentLeft: 180 }
@@ -268,7 +268,7 @@ export function buildResumeDocxBytes(): Uint8Array {
     ),
     p(
       rRun(
-        "Full-stack EdTech and admissions platform featuring AI mock tests, RAG-backed student counselling, and role-based institutional dashboards. [Next.js · NestJS · PostgreSQL · Prisma · LangGraph]",
+        "Career clarity & admissions platform for MS, MBA & Tech roles featuring Next.js portals, NestJS RBAC CRM, and FastAPI + LangGraph RAG guidance. [Next.js · NestJS · PostgreSQL · Prisma · FastAPI · LangGraph]",
         { size: 19, color: "404040" }
       ),
       { spaceAfter: 60, indentLeft: 180 }
@@ -304,7 +304,7 @@ export function buildResumeDocxBytes(): Uint8Array {
     ),
     p(
       rRun(
-        "Complaint intake, automated classification, priority routing, and SLA resolution tracking workflow. [Python · LLMs · REST APIs · Database Design]",
+        "Full-stack complaint intake, PDF/DOCX parsing (PyMuPDF), LangGraph + Groq triage, and real-time WebSocket tracking. [React 19 · TypeScript · Redux · FastAPI · PostgreSQL · LangGraph · Groq]",
         { size: 19, color: "404040" }
       ),
       { spaceAfter: 60, indentLeft: 180 }
@@ -324,7 +324,7 @@ export function buildResumeDocxBytes(): Uint8Array {
     ),
     p(
       rRun(
-        "Comparative evaluation of BERT, LSTM, SVM, and XGBoost on the Amazon Fine Food Reviews dataset. [Python · BERT · LSTM · TensorFlow · Scikit-learn]",
+        "Comparative evaluation of ML & deep learning models on Amazon Fine Food Reviews (TF-IDF, Word2Vec, BERT embeddings); BERT and SVM achieved ~93% accuracy. [Python · PyTorch · BERT · LSTM · SVM · XGBoost · Scikit-learn]",
         { size: 19, color: "404040" }
       ),
       { spaceAfter: 60, indentLeft: 180 }

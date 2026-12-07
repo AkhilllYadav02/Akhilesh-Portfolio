@@ -21,8 +21,8 @@ export default function Home() {
         <Skills />
         <EngineeringLab />
 
-        <section id="education" className="py-16 border-t border-border">
-          <div className="editorial-container space-y-10">
+        <section id="education" className="py-12 sm:py-16 border-t border-border">
+          <div className="editorial-container space-y-8 sm:space-y-10">
             <h2 className="text-lg font-semibold tracking-tight text-foreground">
               Education
             </h2>

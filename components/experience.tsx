@@ -6,12 +6,14 @@ export function Experience() {
       period: "Nov 2025 – Present",
       company: "Vatsin Certification Pvt. Ltd.",
       role: "Full Stack Developer",
+      type: "Full-time",
       location: "India",
       website: "https://vatsincertification.com/",
       bullets: [
-        "Built and maintained a full-stack CRM platform with role-based dashboards.",
-        "Implemented authentication, authorization, and document sharing with RBAC.",
-        "Developed REST APIs and handled deployment, testing, and performance tuning.",
+        "Developed and maintained a production full-stack CRM platform with responsive landing pages and role-based dashboards across multiple user types.",
+        "Designed and implemented secure authentication, authorization, and document management & sharing workflows enforced with role-based access control (RBAC).",
+        "Built RESTful APIs integrating frontend, backend, and relational database layers into cohesive workflows.",
+        "Collaborated directly with stakeholders on feature requirements and owned deployment, testing, debugging, and performance optimization.",
       ],
       stack: "React · Node.js · PostgreSQL · REST APIs · RBAC",
     },
@@ -19,36 +21,45 @@ export function Experience() {
       period: "Jan 2025 – Aug 2025",
       company: "Redcube Digital Media Pvt. Ltd.",
       role: "Full Stack Developer",
+      type: "Full-time",
       location: "New Delhi",
       website: "https://redcubedigital.com",
       bullets: [
-        "Engineered an Influencer Management System using Next.js, NestJS, and PostgreSQL.",
-        "Built RESTful APIs, JWT authentication, and multi-role RBAC.",
-        "Optimized SQL queries and relational schema design for campaign reporting.",
+        "Engineered a scalable Influencer Management System using Next.js, NestJS, and PostgreSQL.",
+        "Implemented secure RESTful APIs, JWT authentication, and multi-role RBAC permissions across campaign and creator workflows.",
+        "Optimized relational database schemas and SQL queries to improve backend throughput and reporting speed.",
+        "Worked in an Agile sprint cadence contributing to production releases, debugging, and deployment stability.",
       ],
-      stack: "Next.js · NestJS · PostgreSQL · JWT · RBAC",
+      stack: "Next.js · NestJS · PostgreSQL · REST APIs · JWT · RBAC",
     },
     {
       period: "Jul 2023 – Sep 2023",
       company: "Wemonde",
       role: "App Developer Intern",
+      type: "Internship",
       location: "New Delhi",
       website: "https://wemonde.com",
       bullets: [
-        "Built Android applications in Java and XML backed by Firebase Auth and Realtime Database.",
+        "Built native Android applications using Java and XML integrated with Firebase Authentication and Realtime Database.",
+        "Collaborated with cross-functional engineering and product teams to gather requirements and ship features on schedule.",
       ],
       stack: "Java · XML · Firebase · Android SDK",
     },
   ]
 
   return (
-    <section id="experience" className="py-16 border-t border-border">
+    <section id="experience" className="py-12 sm:py-16 border-t border-border">
       <div className="editorial-container">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground mb-8">
-          Experience
-        </h2>
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Experience
+          </h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            Production full-stack delivery across CRM platforms, campaign systems, and mobile applications.
+          </p>
+        </div>
 
-        <div className="space-y-10">
+        <div className="space-y-8 sm:space-y-10">
           {experiences.map((exp) => (
             <div
               key={`${exp.company}-${exp.period}`}
@@ -56,7 +67,9 @@ export function Experience() {
             >
               <div className="sm:col-span-3 font-mono text-xs text-muted-foreground pt-1">
                 <div>{exp.period}</div>
-                <div className="mt-0.5">{exp.location}</div>
+                <div className="mt-0.5">
+                  {exp.type} · {exp.location}
+                </div>
               </div>
 
               <div className="sm:col-span-9 space-y-2.5">
@@ -76,7 +89,7 @@ export function Experience() {
                   </h3>
                 </div>
 
-                <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed list-disc pl-4">
                   {exp.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}

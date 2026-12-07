@@ -72,7 +72,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
         >
           {isBot ? (
             <>
-              <AvatarImage src="/images/akhilesh-photo.png" className="object-cover" />
+              <AvatarImage src="/images/akhilesh-linkedin.jpg" className="object-cover" />
               <AvatarFallback className="bg-primary text-primary-foreground">
                 <Bot className="h-4 w-4" />
               </AvatarFallback>
