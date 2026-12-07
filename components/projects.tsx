@@ -1,240 +1,203 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Github, ExternalLink, Filter } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
+import { ArchitectureDiagram } from "@/components/interactive/architecture"
+import { cn } from "@/lib/utils"
+
+type Filter = "All" | "AI" | "Full-Stack" | "Data"
+
+interface Project {
+  title: string
+  status: string
+  tags: Exclude<Filter, "All">[]
+  description: string
+  stack: string
+  url?: string
+  urlLabel?: string
+  note?: string
+}
 
 export function Projects() {
-  const projects = [
+  const projects: Project[] = [
     {
-      title: "Eduwala",
+      title: "RelioFlow",
+      status: "Live",
+      tags: ["AI", "Full-Stack"],
       description:
-        "A full-stack AI-powered EdTech platform for students and educational institutions, featuring AI mock tests, chatbots, and dashboards.",
-      technologies: ["Next.js", "NestJS", "PostgreSQL", "LLM", "Langchain"],
-      image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1000&auto=format&fit=crop", // placeholder education image
-      githubUrl: "#",
-      liveUrl: "https://eduwala.in",
-      category: "SaaS",
-      highlights: [
-        "Built AI-based mock test generation and evaluation",
-        "Integrated AI chatbot using LLMs for student support",
-        "Implemented role-based access control and credit usage"
-      ],
+        "AI-powered website builder and SMB operations product unifying site generation, customer workflows, and business automation.",
+      stack: "Next.js · TypeScript · Node.js · PostgreSQL",
+      url: "https://relioflow.sbs",
+      urlLabel: "relioflow.sbs",
+      note: "Structured prompt-to-layout synthesis paired with multi-tenant workspace APIs and automated follow-up workflows.",
+    },
+    {
+      title: "EduWala",
+      status: "Live",
+      tags: ["Full-Stack", "AI"],
+      description:
+        "Education marketplace and admissions platform featuring AI mock tests, RAG-backed student counselling, and role-based institutional dashboards.",
+      stack: "Next.js · NestJS · PostgreSQL · Prisma · LangGraph",
+      url: "https://eduwala.in",
+      urlLabel: "eduwala.in",
+      note: "Three-tier setup separating the Next.js portal, NestJS/PostgreSQL CRM & credit ledger, and a FastAPI + LangGraph AI microservice.",
+    },
+    {
+      title: "DataVerbit",
+      status: "In development",
+      tags: ["AI", "Data"],
+      description:
+        "API-first data-labeling infrastructure for AI teams to ingest datasets, route annotation queues, and export verified training corpora.",
+      stack: "Python · REST APIs · PostgreSQL · Task Queues",
+      note: "Active architectural prototype covering schema versioning, consensus scoring, and webhook contracts. Not yet deployed to production.",
+    },
+    {
+      title: "AI-Powered Customer Complaint Management System",
+      status: "In progress",
+      tags: ["AI", "Full-Stack"],
+      description:
+        "Complaint intake, automated classification, priority routing, and SLA resolution tracking system backed by AI workflows.",
+      stack: "Python · LLMs · REST APIs · Database Design",
+      url: "https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System",
+      urlLabel: "GitHub",
+      note: "Categorizes incoming tickets by intent and urgency before routing to resolution queues.",
+    },
+    {
+      title: "UK Financial RAG",
+      status: "Completed",
+      tags: ["AI", "Data"],
+      description:
+        "Retrieval-Augmented Generation pipeline built for semantic querying and grounded Q&A over UK financial documents.",
+      stack: "Python · RAG · Embeddings · Vector Search · LLMs",
+      url: "https://github.com/AkhilllYadav02/UK_Financial_RAG",
+      urlLabel: "GitHub",
+      note: "Document chunking and dense vector retrieval tuned to keep generated financial answers grounded in source passages.",
     },
     {
       title: "Advanced Sentiment Analysis of Product Reviews",
+      status: "Completed",
+      tags: ["AI", "Data"],
       description:
-        "A comparative evaluation of Machine Learning and Deep Learning models for sentiment analysis using Amazon Fine Food Reviews dataset.",
-      technologies: ["Python", "BERT", "LSTM", "TF-IDF", "NLP", "Machine Learning"],
-      image: "https://cdn.shulex-tech.com/blog-media/uploads/2022/12/sentiment-analysis.png",
-      githubUrl: "https://github.com/AkhilllYadav02/Sentiment-Analysis-on-Product-Reviews",
-      liveUrl: "https://github.com/AkhilllYadav02/Sentiment-Analysis-on-Product-Reviews",
-      category: "AI/ML/LLM",
-      highlights: [
-        "BERT model significantly outperformed traditional approaches",
-        "LSTM showed strong performance in capturing sequential patterns",
-        "SVM and XGBoost achieved competitive results among traditional models",
-      ],
-    },
-    {
-      title: "Business Analytics Dashboard",
-      description:
-        "A comprehensive analytics dashboard built with Streamlit for visualizing and analyzing business metrics across sales, marketing, and customer reviews.",
-      technologies: ["Python", "Streamlit", "Pandas", "Matplotlib", "Data Visualization"],
-      image: "/images/business-dashboard.png",
-      githubUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
-      liveUrl: "https://github.com/AkhilllYadav02/Business-Analytics",
-      category: "SaaS",
-      highlights: [
-        "Interactive visualizations for business metrics",
-        "Real-time data analysis capabilities",
-        "Comprehensive reporting features",
-      ],
-    },
-    {
-      title: "Movie Data Analysis on Netflix",
-      description:
-        "Exploratory data analysis on Netflix's movie dataset to uncover trends and insights about popular genres, duration patterns, and ratings.",
-      technologies: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-      image: "/images/netflix-analysis.png",
-      githubUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
-      liveUrl: "https://github.com/AkhilllYadav02/Movie_Data_Analysis_Netflix",
-      category: "AI/ML/LLM",
-      highlights: [
-        "Comprehensive EDA on Netflix dataset",
-        "Genre and rating distribution analysis",
-        "Data cleaning and visualization",
-      ],
+        "Comparative evaluation of BERT, LSTM, SVM, and XGBoost models on the Amazon Fine Food Reviews dataset.",
+      stack: "Python · BERT · LSTM · TensorFlow · Scikit-learn",
+      url: "https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main",
+      urlLabel: "GitHub",
+      note: "Benchmarked classical TF-IDF classifiers against sequence and transformer encoders across multi-clause reviews.",
     },
   ]
 
-  const categories = ["All", "AI/ML/LLM", "Website", "SaaS", "App"]
-  const [activeFilter, setActiveFilter] = useState("All")
+  const filters: Filter[] = ["All", "AI", "Full-Stack", "Data"]
+  const [activeFilter, setActiveFilter] = useState<Filter>("All")
+  const [openNote, setOpenNote] = useState<string | null>(null)
 
-  const filteredProjects =
-    activeFilter === "All" ? projects : projects.filter((project) => project.category === activeFilter)
-
-  const getCategoryColor = (category: string) => {
-    const colors = {
-      "AI/ML/LLM": "bg-purple-100 text-purple-700 border-purple-200",
-      Website: "bg-blue-100 text-blue-700 border-blue-200",
-      SaaS: "bg-green-100 text-green-700 border-green-200",
-      App: "bg-orange-100 text-orange-700 border-orange-200",
-    }
-    return colors[category as keyof typeof colors] || "bg-gray-100 text-gray-700 border-gray-200"
-  }
-
-  const getFilterButtonStyle = (category: string) => {
-    if (activeFilter === category) {
-      const activeColors = {
-        All: "bg-gray-900 text-white border-gray-900",
-        "AI/ML/LLM": "bg-purple-600 text-white border-purple-600",
-        Website: "bg-blue-600 text-white border-blue-600",
-        SaaS: "bg-green-600 text-white border-green-600",
-        App: "bg-orange-600 text-white border-orange-600",
-      }
-      return activeColors[category as keyof typeof activeColors] || "bg-gray-900 text-white border-gray-900"
-    }
-    return "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
-  }
+  const visible =
+    activeFilter === "All"
+      ? projects
+      : projects.filter((p) => p.tags.includes(activeFilter))
 
   return (
-    <div className="w-full">
-      <div className="mb-6">
-        <h3 className="text-xl font-bold flex items-center gap-2">
-          <Github className="h-5 w-5" /> Featured Projects
-        </h3>
-        <p className="text-sm text-muted-foreground mt-1">
-          Recent work in AI, Data Science, and Full-Stack Development.
-        </p>
-      </div>
+    <section id="work" className="py-16 border-t border-border">
+      <div className="editorial-container">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Selected work
+          </h2>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          <div className="flex items-center gap-2 text-gray-600 mr-4">
-            <Filter className="h-5 w-5" />
-            <span className="lora-medium">Filter by:</span>
+          <div className="flex items-center gap-4 text-xs font-mono">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActiveFilter(filter)}
+                className={cn(
+                  "transition-colors",
+                  activeFilter === filter
+                    ? "text-foreground underline underline-offset-4 decoration-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
-          {categories.map((category) => (
-            <Button
-              key={category}
-              variant="outline"
-              size="sm"
-              onClick={() => setActiveFilter(category)}
-              className={`transition-all duration-200 ${getFilterButtonStyle(category)}`}
-            >
-              {category}
-              {category !== "All" && (
-                <span className="ml-2 text-xs bg-black bg-opacity-20 px-2 py-0.5 rounded-full">
-                  {projects.filter((p) => p.category === category).length}
-                </span>
-              )}
-            </Button>
-          ))}
         </div>
 
-        {/* Projects Count */}
-        <div className="text-center mb-8">
-          <p className="text-gray-600 lora-medium">
-            Showing {filteredProjects.length} of {projects.length} projects
-            {activeFilter !== "All" && <span className="text-gray-500"> in {activeFilter}</span>}
-          </p>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-4">
-          {filteredProjects.map((project, index) => (
-            <Card
-              key={index}
-              className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <div className="relative h-40 overflow-hidden">
-                <img
-                  src={project.image || "/placeholder.svg"}
-                  alt={`${project.title} screenshot`}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-
-                {/* Category Badge */}
-                <div className="absolute top-4 left-4">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs lora-semibold border ${getCategoryColor(project.category)}`}
-                  >
-                    {project.category}
-                  </span>
-                </div>
-
-                <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                  <Button size="sm" variant="secondary" asChild>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4 mr-2" />
-                      Code
-                    </a>
-                  </Button>
-                  <Button size="sm" variant="secondary" asChild>
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-4 w-4 mr-2" />
-                      Live
-                    </a>
-                  </Button>
-                </div>
-              </div>
-
-              <CardHeader className="flex-grow p-4 pb-2">
-                <CardTitle className="text-base font-bold leading-tight mb-2">{project.title}</CardTitle>
-                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{project.description}</p>
-              </CardHeader>
-
-              <CardContent className="p-4 pt-0">
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-2 py-0.5 bg-primary/10 text-primary rounded-md text-[10px] font-mono font-semibold"
+        <div className="divide-y divide-border border-t border-b border-border">
+          {visible.map((project) => {
+            const isOpen = openNote === project.title
+            return (
+              <article key={project.title} className="py-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-base font-medium text-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
                       >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span className="px-2 py-0.5 bg-muted text-muted-foreground rounded-md text-[10px] font-mono">
-                        +{project.technologies.length - 4}
+                        {project.title}
+                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+                      </a>
+                    ) : (
+                      <h3 className="text-base font-medium text-foreground">
+                        {project.title}
+                      </h3>
+                    )}
+
+                    {project.urlLabel && project.url && (
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {project.urlLabel}
                       </span>
                     )}
                   </div>
+
+                  <span
+                    className={cn(
+                      "font-mono text-xs",
+                      project.status === "Live"
+                        ? "text-emerald-700"
+                        : project.status === "Completed"
+                        ? "text-primary"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {project.status}
+                  </span>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex gap-2 mt-auto">
-                  <Button size="sm" variant="outline" className="flex-1 h-8 text-xs" asChild>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-3 w-3 mr-1.5" />
-                      Code
-                    </a>
-                  </Button>
-                  <Button size="sm" className="flex-1 h-8 text-xs" asChild>
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-3 w-3 mr-1.5" />
-                      Demo
-                    </a>
-                  </Button>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-2xl">
+                  {project.description}
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-mono text-xs text-muted-foreground/90">
+                    {project.stack}
+                  </span>
+
+                  {project.note && (
+                    <button
+                      type="button"
+                      onClick={() => setOpenNote(isOpen ? null : project.title)}
+                      className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {isOpen ? "Hide notes −" : "Engineering notes +"}
+                    </button>
+                  )}
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+
+                {isOpen && project.note && (
+                  <p className="mt-3 pl-3 border-l-2 border-primary/50 text-xs sm:text-sm text-foreground/85 leading-relaxed max-w-2xl">
+                    {project.note}
+                  </p>
+                )}
+              </article>
+            )
+          })}
         </div>
 
-        {/* No Results Message */}
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <div className="text-gray-400 mb-4">
-              <Filter className="h-16 w-16 mx-auto mb-4" />
-            </div>
-            <h3 className="heading-tertiary text-gray-600 mb-2">No projects found</h3>
-            <p className="text-gray-500">Try selecting a different category filter.</p>
-          </div>
-        )}
-    </div>
+        <ArchitectureDiagram />
+      </div>
+    </section>
   )
 }

@@ -1,134 +1,95 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Briefcase, Calendar, MapPin, ExternalLink } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 export function Experience() {
   const experiences = [
     {
+      period: "Nov 2025 – Present",
       company: "Vatsin Certification Pvt. Ltd.",
-      position: "Software Engineer",
-      type: "Full-time",
+      role: "Full Stack Developer",
       location: "India",
-      period: "Nov 2025 - July 2026",
-      technologies: ["React", "Node.js", "PostgreSQL", "REST APIs", "RBAC"],
-      logo: "https://www.google.com/s2/favicons?domain=vatsincertification.com&sz=128",
       website: "https://vatsincertification.com/",
-      responsibilities: [
-        "Developed and maintained a full-stack CRM platform using modern web technologies.",
-        "Built responsive landing pages and role-based dashboards for multiple user types.",
-        "Designed and implemented secure authentication and authorization mechanisms.",
-        "Developed document management and sharing functionality with role-based access control (RBAC).",
-        "Built RESTful APIs and integrated frontend, backend, and database components into scalable applications.",
-        "Collaborated with stakeholders to gather requirements, implement features, and resolve production issues.",
-        "Participated in deployment, testing, debugging, and performance optimization."
+      bullets: [
+        "Built and maintained a full-stack CRM platform with role-based dashboards.",
+        "Implemented authentication, authorization, and document sharing with RBAC.",
+        "Developed REST APIs and handled deployment, testing, and performance tuning.",
       ],
+      stack: "React · Node.js · PostgreSQL · REST APIs · RBAC",
     },
     {
+      period: "Jan 2025 – Aug 2025",
       company: "Redcube Digital Media Pvt. Ltd.",
-      position: "Software Engineer",
-      type: "Full-time",
-      location: "New Delhi, India",
-      period: "Jan 2025 - Aug 2025",
-      technologies: ["Next.js", "NestJS", "PostgreSQL", "JWT"],
-      logo: "https://mir-s3-cdn-cf.behance.net/projects/404/834820206199409.Y3JvcCwxMDgwLDg0NCwwLDExNw.png",
+      role: "Full Stack Developer",
+      location: "New Delhi",
       website: "https://redcubedigital.com",
-      responsibilities: [
-        "Built a scalable Influencer Management System using Next.js, NestJS, and PostgreSQL.",
-        "Developed secure RESTful APIs, JWT authentication, and RBAC for multi-role access.",
-        "Optimized database design and application performance through efficient SQL queries and backend architecture.",
-        "Collaborated in an Agile environment, contributing to deployment, debugging, and production releases."
+      bullets: [
+        "Engineered an Influencer Management System using Next.js, NestJS, and PostgreSQL.",
+        "Built RESTful APIs, JWT authentication, and multi-role RBAC.",
+        "Optimized SQL queries and relational schema design for campaign reporting.",
       ],
+      stack: "Next.js · NestJS · PostgreSQL · JWT · RBAC",
     },
     {
-      company: "Wemonde - We Build Trust Companies",
-      position: "App Developer Intern",
-      type: "Internship",
-      location: "New Delhi, India",
-      period: "July 2023 - Sep 2023",
-      technologies: ["Java", "XML", "Firebase", "Android SDK"],
-      logo: "https://wemonde.com/wp-content/uploads/2020/07/new_logo.png",
+      period: "Jul 2023 – Sep 2023",
+      company: "Wemonde",
+      role: "App Developer Intern",
+      location: "New Delhi",
       website: "https://wemonde.com",
-      responsibilities: [
-        "Developed Android applications using Java and XML with Firebase integration for real-time database management and authentication.",
-        "Collaborated with cross-functional teams to gather requirements and deliver solutions on time."
+      bullets: [
+        "Built Android applications in Java and XML backed by Firebase Auth and Realtime Database.",
       ],
+      stack: "Java · XML · Firebase · Android SDK",
     },
   ]
 
   return (
-    <div className="w-full">
-      <div className="mb-6">
-        <h3 className="text-xl font-bold flex items-center gap-2">
-          <Briefcase className="h-5 w-5" /> Professional Experience
-        </h3>
-      </div>
+    <section id="experience" className="py-16 border-t border-border">
+      <div className="editorial-container">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground mb-8">
+          Experience
+        </h2>
 
-      <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
-        {experiences.map((exp, index) => (
-          <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            {/* Timeline dot */}
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-primary/20 text-primary shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-              <Briefcase className="h-4 w-4" />
-            </div>
+        <div className="space-y-10">
+          {experiences.map((exp) => (
+            <div
+              key={`${exp.company}-${exp.period}`}
+              className="grid sm:grid-cols-12 gap-2 sm:gap-6"
+            >
+              <div className="sm:col-span-3 font-mono text-xs text-muted-foreground pt-1">
+                <div>{exp.period}</div>
+                <div className="mt-0.5">{exp.location}</div>
+              </div>
 
-            {/* Card */}
-            <Card className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] hover:shadow-md transition-shadow">
-              <CardHeader className="p-4 pb-2">
-                <div className="flex justify-between items-start mb-2">
-                  <CardTitle className="text-base font-bold">
+              <div className="sm:col-span-9 space-y-2.5">
+                <div>
+                  <h3 className="text-base font-medium text-foreground">
+                    {exp.role}{" "}
+                    <span className="text-muted-foreground font-normal">at</span>{" "}
                     <a
                       href={exp.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-primary transition-colors flex items-center gap-1.5"
+                      className="inline-flex items-center gap-0.5 underline underline-offset-4 decoration-border hover:decoration-primary transition-colors"
                     >
                       {exp.company}
-                      <ExternalLink className="h-3 w-3" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
                     </a>
-                  </CardTitle>
-                  <div className="w-8 h-8 rounded overflow-hidden shrink-0">
-                    <img
-                      src={exp.logo || "/placeholder.svg"}
-                      alt={`${exp.company} logo`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  </h3>
                 </div>
-                <div className="text-primary font-medium text-sm mb-1">{exp.position}</div>
-                <div className="flex flex-col sm:flex-row gap-2 text-xs text-muted-foreground font-medium">
-                  <div className="flex items-center gap-1.5">
-                    <Calendar className="h-3 w-3" /> {exp.period}
-                  </div>
-                  <div className="hidden sm:block">•</div>
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3" /> {exp.location}
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="p-4 pt-2">
-                <div className="mb-4">
-                  <ul className="list-disc list-inside space-y-1.5 text-muted-foreground text-xs">
-                    {exp.responsibilities.map((resp, respIndex) => (
-                      <li key={respIndex} className="leading-relaxed">
-                        {resp}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-2 py-0.5 bg-secondary text-secondary-foreground rounded text-[10px] font-mono"
-                    >
-                      {tech}
-                    </span>
+
+                <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
                   ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        ))}
+                </ul>
+
+                <p className="font-mono text-xs text-muted-foreground/85 pt-0.5">
+                  {exp.stack}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

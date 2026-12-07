@@ -2,12 +2,12 @@
 
 import type React from "react"
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react"
-import emailjs from '@emailjs/browser'
+import { ArrowUpRight, ArrowDownToLine, Check, Copy, Loader2 } from "lucide-react"
+import emailjs from "@emailjs/browser"
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -18,36 +18,52 @@ export function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [showForm, setShowForm] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("akhilyadawa@gmail.com")
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      // Clipboard may be unavailable
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus("idle")
-    
+
     try {
       await emailjs.send(
-        "service_idrbhb4", 
-        "template_yr3653e", 
+        "service_idrbhb4",
+        "template_yr3653e",
         {
           from_name: formData.name,
           reply_to: formData.email,
           subject: formData.subject,
           message: formData.message,
-        }, 
-        "kCLki2Ie3Fe0k4MEL"
+        },
+        {
+          publicKey: "kCLki2Ie3Fe0k4MEL",
+        }
       )
-      
+
       setSubmitStatus("success")
       setFormData({ name: "", email: "", subject: "", message: "" })
-    } catch (error) {
-      console.error("Failed to send email:", error)
+    } catch (error: any) {
+      console.error("EmailJS Error:", error?.text || error?.message || error)
       setSubmitStatus("error")
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -55,143 +71,151 @@ export function Contact() {
   }
 
   return (
-    <div className="w-full">
-      <div className="mb-4">
-        <h3 className="text-lg font-bold flex items-center gap-2">
-          <Phone className="h-4 w-4" /> Get in Touch
-        </h3>
-        <p className="text-xs text-muted-foreground mt-1">
-          I'm always open to discussing new projects or opportunities.
-        </p>
-      </div>
+    <section id="contact" className="py-16 sm:py-20 border-t border-border">
+      <div className="editorial-container">
+        <div className="max-w-xl">
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+            Have an interesting engineering problem? Let&apos;s talk.
+          </h2>
+          <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+            Reach out directly for Software Engineer, Generative AI, or LLM/RAG roles and
+            product builds.
+          </p>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          {/* Contact Information */}
-          <div className="space-y-4">
-            <Card className="shadow-none border-border/50">
-              <CardContent className="space-y-4 p-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-primary/10 rounded-md">
-                    <Mail className="h-4 w-4 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold">Email</div>
-                    <div className="text-xs text-muted-foreground hover:text-primary cursor-pointer transition-colors">akhilyadawa@gmail.com</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-primary/10 rounded-md">
-                    <Phone className="h-4 w-4 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold">Phone</div>
-                    <div className="text-xs text-muted-foreground">+91 8948890610</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-primary/10 rounded-md">
-                    <MapPin className="h-4 w-4 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold">Location</div>
-                    <div className="text-xs text-muted-foreground">New Delhi, India</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <span className="inline-flex items-center gap-2">
+              <a
+                href="mailto:akhilyadawa@gmail.com"
+                className="font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-primary transition-colors"
+              >
+                akhilyadawa@gmail.com
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {copiedEmail ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </span>
+
+            <a
+              href="https://www.linkedin.com/in/akhilesh-yadav-61501b1b2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <a
+              href="https://github.com/AkhilllYadav02"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Resume
+              <ArrowDownToLine className="h-3.5 w-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setShowForm(!showForm)}
+              className="font-mono text-xs text-primary hover:underline"
+            >
+              {showForm ? "Close form −" : "Send message +"}
+            </button>
           </div>
-
-          {/* Contact Form */}
-          <Card className="shadow-none border-border/50">
-            <CardContent className="p-4">
-              <form onSubmit={handleSubmit} className="space-y-3">
-                {submitStatus === "success" && (
-                  <div className="p-3 bg-green-500/10 text-green-600 border border-green-500/20 rounded-md flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="h-4 w-4" /> Message sent successfully!
-                  </div>
-                )}
-                
-                {submitStatus === "error" && (
-                  <div className="p-3 bg-red-500/10 text-red-600 border border-red-500/20 rounded-md text-sm">
-                    Failed to send message. Please check your EmailJS configuration.
-                  </div>
-                )}
-                
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Your Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    type="text"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                    Subject
-                  </label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Subject of your message"
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Your Message"
-                    rows={5}
-                    required
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <Button type="submit" className="w-full text-xs h-8" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-3 w-3 mr-2 animate-spin" /> Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-3 w-3 mr-2" /> Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
         </div>
-    </div>
+
+        {showForm && (
+          <form
+            onSubmit={handleSubmit}
+            className="mt-8 pt-6 border-t border-border max-w-xl space-y-4"
+          >
+            {submitStatus === "success" && (
+              <p className="text-sm text-emerald-700">
+                Message sent. I will get back to you shortly.
+              </p>
+            )}
+            {submitStatus === "error" && (
+              <p className="text-sm text-red-600">
+                Could not send message. Please email akhilyadawa@gmail.com directly.
+              </p>
+            )}
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <Input
+                name="name"
+                type="text"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Name"
+                required
+                disabled={isSubmitting}
+                className="bg-card"
+              />
+              <Input
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Email"
+                required
+                disabled={isSubmitting}
+                className="bg-card"
+              />
+            </div>
+
+            <Input
+              name="subject"
+              type="text"
+              value={formData.subject}
+              onChange={handleChange}
+              placeholder="Subject"
+              required
+              disabled={isSubmitting}
+              className="bg-card"
+            />
+
+            <Textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Message"
+              rows={4}
+              required
+              disabled={isSubmitting}
+              className="bg-card"
+            />
+
+            <Button type="submit" size="sm" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+                  Sending
+                </>
+              ) : (
+                "Send message"
+              )}
+            </Button>
+          </form>
+        )}
+      </div>
+    </section>
   )
 }
