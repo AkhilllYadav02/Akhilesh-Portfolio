@@ -82,6 +82,15 @@ export default function ResumePage() {
         "Career clarity & admissions platform for MS, MBA & Tech roles featuring Next.js portals, RBAC CRM, and LangGraph RAG guidance.",
     },
     {
+      name: "PharmaComply AI",
+      status: "Open Source",
+      stack: "React 19 · TypeScript · Redux · FastAPI · PostgreSQL · LangGraph · Groq",
+      url: "https://github.com/AkhilllYadav02/PharmaComply_AI",
+      urlLabel: "github.com/AkhilllYadav02/PharmaComply_AI",
+      summary:
+        "Open-source pharmaceutical complaint management workspace with IMAP/PDF/DOCX intake, RBAC, LangGraph + Groq extraction, triage, CAPA drafts, and human-in-the-loop review.",
+    },
+    {
       name: "AI-Powered Customer Complaint Management System",
       status: "In Progress",
       stack: "React 19 · TypeScript · Redux · FastAPI · PostgreSQL · LangGraph · Groq",

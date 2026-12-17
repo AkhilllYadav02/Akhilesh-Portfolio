@@ -276,6 +276,26 @@ export function buildResumeDocxBytes(): Uint8Array {
 
     p(
       [
+        rRun("PharmaComply AI ", { bold: true, size: 20 }),
+        rRun("(Open Source) — ", { size: 18, color: "666666" }),
+        rLink(
+          "github.com/AkhilllYadav02/PharmaComply_AI",
+          "https://github.com/AkhilllYadav02/PharmaComply_AI",
+          18
+        ),
+      ].join(""),
+      { spaceBefore: 40, spaceAfter: 25 }
+    ),
+    p(
+      rRun(
+        "Open-source AI-powered pharmaceutical complaint management workspace with IMAP/document intake, RBAC, LangGraph + Groq extraction, triage, CAPA drafts, and human-in-the-loop review. [React 19 · TypeScript · Redux · FastAPI · PostgreSQL · LangGraph · Groq]",
+        { size: 19, color: "404040" }
+      ),
+      { spaceAfter: 60, indentLeft: 180 }
+    ),
+
+    p(
+      [
         rRun("UK Financial RAG ", { bold: true, size: 20 }),
         rRun("(Completed) — ", { size: 18, color: "666666" }),
         rLink("github.com/AkhilllYadav02/UK_Financial_RAG", "https://github.com/AkhilllYadav02/UK_Financial_RAG", 18),

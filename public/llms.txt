@@ -19,6 +19,7 @@
 ## Selected Projects
 - RelioFlow (Live): https://relioflow.sbs — AI-powered website builder and SMB operations product.
 - EduWala (Live): https://eduwala.in — Education marketplace and admissions platform using Next.js, NestJS, PostgreSQL, Prisma, and a FastAPI + LangGraph RAG microservice.
+- PharmaComply AI (Open Source): https://github.com/AkhilllYadav02/PharmaComply_AI — Open-source AI-powered pharmaceutical customer complaint management workspace built with React 19, FastAPI, PostgreSQL, LangGraph, and Groq.
 - UK Financial RAG (Completed): https://github.com/AkhilllYadav02/UK_Financial_RAG — Retrieval-Augmented Generation pipeline for UK financial documents.
 - AI-Powered Customer Complaint Management System (In Progress): https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System
 - Advanced Sentiment Analysis of Product Reviews (Completed): https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main

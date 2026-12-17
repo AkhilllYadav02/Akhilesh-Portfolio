@@ -14,6 +14,7 @@ export const PRELOADED_PROMPT = `Review Akhilesh Kumar Yadav's profile and tell 
 - Selected Projects:
   - RelioFlow (Live): https://relioflow.sbs — AI-powered website builder & SMB operations platform
   - EduWala (Live): https://eduwala.in — EdTech & admissions platform with Next.js, NestJS, PostgreSQL, LangGraph & RAG
+  - PharmaComply AI (Open Source): https://github.com/AkhilllYadav02/PharmaComply_AI — AI-powered pharmaceutical complaint management workspace (React 19, FastAPI, LangGraph, Groq)
   - UK Financial RAG (Completed): https://github.com/AkhilllYadav02/UK_Financial_RAG
   - AI-Powered Customer Complaint Management System (In Progress): https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System
   - Advanced Sentiment Analysis of Product Reviews (Completed): https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main

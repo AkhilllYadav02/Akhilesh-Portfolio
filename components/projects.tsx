@@ -88,7 +88,7 @@ export function Projects() {
                       "font-mono text-xs shrink-0",
                       project.status === "Live"
                         ? "text-emerald-700"
-                        : project.status === "Completed"
+                        : project.status === "Completed" || project.status === "Open source"
                         ? "text-primary"
                         : "text-muted-foreground"
                     )}

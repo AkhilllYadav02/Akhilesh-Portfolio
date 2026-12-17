@@ -4,7 +4,7 @@ export interface ProjectRecord {
   slug: string
   title: string
   category: string
-  status: "Live" | "In development" | "In progress" | "Completed"
+  status: "Live" | "Open source" | "In development" | "In progress" | "Completed"
   tags: ProjectDiscipline[]
   description: string
   overview: string
@@ -87,6 +87,53 @@ export const PROJECTS: ProjectRecord[] = [
       {
         label: "AI Agent Microservice",
         detail: "Python + FastAPI + LangGraph handling intent routing, memory, and RAG retrieval.",
+      },
+    ],
+  },
+  {
+    slug: "pharmacomply-ai",
+    title: "PharmaComply AI",
+    category: "Open Source · AI + Full-Stack",
+    status: "Open source",
+    tags: ["AI", "Full-Stack"],
+    description:
+      "Open-source AI-powered pharmaceutical customer complaint management workspace supporting IMAP email/document intake, structured extraction, triage, CAPA drafts, and human-in-the-loop review.",
+    overview:
+      "Built with a controlled intake workflow where incoming emails and attachments (PDF, DOCX, TXT, EML) are parsed, checked for completeness and duplicates, and assessed via LangGraph + Groq before qualified human reviewers approve cases, root-cause hypotheses, or CAPA drafts.",
+    stack: "React 19 · TypeScript · Redux Toolkit · FastAPI · PostgreSQL · LangGraph · Groq · Docker",
+    stackItems: [
+      "React 19",
+      "TypeScript",
+      "Redux Toolkit",
+      "Vite",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "LangGraph",
+      "Groq",
+      "Docker",
+    ],
+    url: "https://github.com/AkhilllYadav02/PharmaComply_AI",
+    urlLabel: "GitHub",
+    architecture:
+      "Modular React 19 + Redux Toolkit frontend communicating with a FastAPI backend featuring RBAC session auth, Fernet-encrypted IMAP ingestion, audit logging, and a LangGraph + Groq (llama-3.3-70b-versatile) extraction and assessment pipeline.",
+    highlights: [
+      "Controlled IMAP email sync & document parsing (PDF, DOCX, TXT, EML) with SHA-256 checksums and audit events.",
+      "LangGraph + Groq complaint intelligence for field extraction, completeness scoring, duplicate detection, root-cause hypotheses, and CAPA drafts.",
+      "RBAC security across 5 roles with PBKDF2-HMAC-SHA256 password hashing, Fernet-encrypted mailbox secrets, and human-in-the-loop guardrails.",
+    ],
+    modules: [
+      {
+        label: "Frontend Workspace",
+        detail: "React 19, TypeScript, Vite, Redux Toolkit, and conversational AI assistant.",
+      },
+      {
+        label: "Backend & Security",
+        detail: "FastAPI, SQLAlchemy, PostgreSQL/SQLite, RBAC, Fernet IMAP encryption, and audit logs.",
+      },
+      {
+        label: "LangGraph Intelligence",
+        detail: "Groq (llama-3.3-70b-versatile) extraction, completeness, RCA, duplicate & CAPA nodes.",
       },
     ],
   },

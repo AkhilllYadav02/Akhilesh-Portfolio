@@ -191,6 +191,19 @@ const jsonLd = {
           position: 3,
           item: {
             "@type": "SoftwareSourceCode",
+            name: "PharmaComply AI",
+            codeRepository: "https://github.com/AkhilllYadav02/PharmaComply_AI",
+            programmingLanguage: "TypeScript, Python",
+            description:
+              "Open-source AI-powered pharmaceutical customer complaint management workspace with React 19, FastAPI, LangGraph, Groq, IMAP intake, and human-in-the-loop review.",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "SoftwareSourceCode",
             name: "UK Financial RAG",
             codeRepository: "https://github.com/AkhilllYadav02/UK_Financial_RAG",
             programmingLanguage: "Python",
@@ -201,7 +214,7 @@ const jsonLd = {
         },
         {
           "@type": "ListItem",
-          position: 4,
+          position: 5,
           item: {
             "@type": "SoftwareSourceCode",
             name: "AI-Powered Customer Complaint Management System",
@@ -214,7 +227,7 @@ const jsonLd = {
         },
         {
           "@type": "ListItem",
-          position: 5,
+          position: 6,
           item: {
             "@type": "SoftwareSourceCode",
             name: "Advanced Sentiment Analysis of Product Reviews",

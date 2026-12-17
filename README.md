@@ -79,6 +79,7 @@ Akhilesh-Portfolio/
 | --- | --- | --- | --- |
 | **RelioFlow** | Live | AI website builder, customer chatbot & SMB CRM | [relioflow.sbs](https://relioflow.sbs) |
 | **EduWala** | Live | EdTech & admissions platform with Next.js, NestJS, PostgreSQL & LangGraph RAG | [eduwala.in](https://eduwala.in) |
+| **PharmaComply AI** | Open Source | Pharmaceutical complaint intake, LangGraph + Groq triage, CAPA drafts & human-in-the-loop review | [GitHub](https://github.com/AkhilllYadav02/PharmaComply_AI) |
 | **UK Financial RAG** | Completed | Retrieval-Augmented Generation pipeline for UK financial documents | [GitHub](https://github.com/AkhilllYadav02/UK_Financial_RAG) |
 | **AI-Powered Customer Complaint Management System** | In Progress | React 19, FastAPI, PostgreSQL, LangGraph & Groq complaint triage | [GitHub](https://github.com/AkhilllYadav02/AI-Powered-Customer-Complaint-Management-System) |
 | **Advanced Sentiment Analysis of Product Reviews** | Completed | Benchmark of BERT, LSTM, SVM & XGBoost on Amazon Fine Food Reviews | [GitHub](https://github.com/AkhilllYadav02/Advanced-Sentiment-Analysis-of-Product-Reviews-main) |
